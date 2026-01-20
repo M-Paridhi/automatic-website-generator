@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Base styles */
+html, body {
+  @apply bg-dark-900 text-dark-100;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Code editor styles */
+.code-editor {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Terminal styles */
+.xterm {
+  padding: 12px;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* File tree styles */
+.file-tree-item {
+  @apply flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer transition-colors;
+}
+
+.file-tree-item:hover {
+  @apply bg-dark-700;
+}
+
+.file-tree-item.active {
+  @apply bg-primary-900/50 text-primary-300;
+}
+
+/* Glassmorphism effects */
+.glass {
+  @apply bg-dark-800/80 backdrop-blur-xl border border-dark-700/50;
+}
+
+.glass-card {
+  @apply glass rounded-xl shadow-lg;
+}
+
+/* Button variants */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-primary-500 to-primary-600 text-white hover:from-primary-600 hover:to-primary-700 shadow-lg shadow-primary-500/25;
+}
+
+.btn-secondary {
+  @apply btn bg-dark-700 text-dark-100 hover:bg-dark-600 border border-dark-600;
+}
+
+.btn-success {
+  @apply btn bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:from-emerald-600 hover:to-emerald-700 shadow-lg shadow-emerald-500/25;
+}
+
+.btn-danger {
+  @apply btn bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700;
+}
+
+.btn-ghost {
+  @apply btn bg-transparent text-dark-300 hover:bg-dark-700 hover:text-dark-100;
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-lg text-dark-100 placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+}
+
+.input-lg {
+  @apply input text-lg py-4;
+}
+
+/* Panel styles */
+.panel {
+  @apply glass-card overflow-hidden;
+}
+
+.panel-header {
+  @apply flex items-center justify-between px-4 py-3 border-b border-dark-700/50 bg-dark-800/50;
+}
+
+.panel-title {
+  @apply flex items-center gap-2 text-sm font-medium text-dark-200;
+}
+
+.panel-body {
+  @apply overflow-auto;
+}
+
+/* Status indicators */
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+
+.status-dot.online {
+  @apply bg-emerald-500 shadow-lg shadow-emerald-500/50;
+}
+
+.status-dot.offline {
+  @apply bg-dark-500;
+}
+
+.status-dot.loading {
+  @apply bg-yellow-500 animate-pulse-fast;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-xs font-medium text-white bg-dark-700 rounded shadow-lg whitespace-nowrap;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply w-5 h-5 border-2 border-dark-600 border-t-primary-500 rounded-full animate-spin;
+}
+
+/* Split pane resize handle */
+.resize-handle {
+  @apply w-1 bg-dark-700 hover:bg-primary-500 cursor-col-resize transition-colors;
+}
+
+.resize-handle-horizontal {
+  @apply h-1 bg-dark-700 hover:bg-primary-500 cursor-row-resize transition-colors;
+}
+
+/* Syntax highlighting overrides */
+.hljs {
+  @apply bg-transparent !important;
+}
+
+/* Animation utilities */
+.animate-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab styles */
+.tab {
+  @apply flex items-center gap-2 px-3 py-2 text-sm text-dark-400 border-b-2 border-transparent cursor-pointer transition-all hover:text-dark-200;
+}
+
+.tab.active {
+  @apply text-primary-400 border-primary-400;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center;
+}
+
+.modal {
+  @apply glass-card w-full max-w-lg mx-4 animate-in;
+}
+
+/* Toast notifications */
+.toast {
+  @apply glass-card px-4 py-3 flex items-center gap-3 animate-slide-up;
+}
+
+.toast-success {
+  @apply border-l-4 border-emerald-500;
+}
+
+.toast-error {
+  @apply border-l-4 border-red-500;
+}
+
+.toast-info {
+  @apply border-l-4 border-primary-500;
+}

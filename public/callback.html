@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub OAuth Callback</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #334155;
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .error {
+            color: #f87171;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <p id="status">Processing authentication...</p>
+    </div>
+    
+    <script>
+        // Handle OAuth callback
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const state = params.get('state');
+        const error = params.get('error');
+        
+        if (error) {
+            document.getElementById('status').innerHTML = 
+                '<span class="error">Authentication failed: ' + error + '</span>';
+            
+            // Notify parent window
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'github-oauth-error',
+                    error: error
+                }, window.location.origin);
+            }
+        } else if (code) {
+            document.getElementById('status').textContent = 'Authentication successful! Closing...';
+            
+            // In a real app, you'd exchange the code for a token via a backend
+            // For demo purposes, we'll just close and let the user enter a PAT
+            
+            // Notify parent window
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'github-oauth-success',
+                    code: code
+                }, window.location.origin);
+            }
+            
+            // Close after a short delay
+            setTimeout(() => {
+                window.close();
+            }, 1500);
+        } else {
+            document.getElementById('status').innerHTML = 
+                '<span class="error">No authorization code received</span>';
+        }
+    </script>
+</body>
+</html>
